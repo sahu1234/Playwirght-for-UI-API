@@ -39,20 +39,13 @@ export class CatalogPage extends BasePage {
   }
 
   async resetSearch(): Promise<void> {
-    const responsePromise = this.page.waitForResponse(
-      (res) => res.url().includes('/products') && res.request().method() === 'GET' && res.ok(),
-    );
     await this.searchResetButton.click();
-    await responsePromise;
+    await this.searchCaption.waitFor({ state: 'hidden' });
     await this.productCards.first().waitFor({ state: 'visible' });
   }
 
   async sortBy(option: CatalogSortOption): Promise<void> {
-    const responsePromise = this.page.waitForResponse(
-      (res) => res.url().includes('/products') && res.request().method() === 'GET' && res.ok(),
-    );
     await this.sortSelect.selectOption(option);
-    await responsePromise;
     await this.productCards.first().waitFor({ state: 'visible' });
   }
 

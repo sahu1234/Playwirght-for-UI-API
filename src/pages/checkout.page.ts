@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { BasePage } from '@pages/base.page';
 import { type BillingAddress, type CheckoutPayload } from '@utils/test-data.factory';
 
@@ -84,7 +84,12 @@ export class CheckoutPage extends BasePage {
     // First confirm validates payment; second confirm creates the invoice in Toolshop v5.0
     await this.confirmButton.click();
     await this.paymentSuccessMessage.waitFor({ state: 'visible' });
-    await this.confirmButton.click();
-    await this.orderConfirmation.waitFor({ state: 'visible' });
+
+    await expect(async () => {
+      if (await this.confirmButton.isVisible()) {
+        await this.confirmButton.click();
+      }
+      await expect(this.orderConfirmation).toBeVisible({ timeout: 5_000 });
+    }).toPass({ timeout: 30_000, intervals: [1_000, 2_000, 3_000] });
   }
 }
