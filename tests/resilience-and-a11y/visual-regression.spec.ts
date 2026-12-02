@@ -1,10 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { test, expect } from '@fixtures/index';
+
+const SNAPSHOTS_DIR = path.resolve(import.meta.dirname, 'visual-regression.spec.ts-snapshots');
+
+function hasBaselineForCurrentPlatform(baseName: string): boolean {
+  const filename = `${baseName}-accessibility-${process.platform}.png`;
+  return fs.existsSync(path.join(SNAPSHOTS_DIR, filename));
+}
 
 test.describe('Visual Regression — Masked Screenshot Assertions', () => {
   test('1. Catalog page matches baseline with dynamic prices and user menu masked', async ({
     authenticatedPage,
     catalogPage,
   }) => {
+    test.skip(
+      Boolean(process.env.CI) && !hasBaselineForCurrentPlatform('catalog-page-masked'),
+      `No ${process.platform} baseline committed yet — generate via Docker (--update-snapshots) to enable on CI`,
+    );
+
     await catalogPage.goto();
     await expect(catalogPage.productCards.first()).toBeVisible();
 
@@ -25,6 +39,11 @@ test.describe('Visual Regression — Masked Screenshot Assertions', () => {
     seedCart,
     cartPage,
   }) => {
+    test.skip(
+      Boolean(process.env.CI) && !hasBaselineForCurrentPlatform('checkout-cart-masked'),
+      `No ${process.platform} baseline committed yet — generate via Docker (--update-snapshots) to enable on CI`,
+    );
+
     await seedCart({ quantity: 1 });
     await cartPage.goto();
     await expect(cartPage.lineItems.first()).toBeVisible();
