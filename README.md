@@ -20,29 +20,29 @@ Designed to demonstrate modern QA engineering practices: **API-first state seedi
 ```mermaid
 flowchart TB
     subgraph Suites["Test Suites (tests/)"]
-        API["tests/api/\nCRUD, Contracts, 401/422"]
-        E2E["tests/ui/\nHybrid E2E Journeys"]
-        A11Y["tests/resilience-and-a11y/\n500/Latency, Axe WCAG, Visual"]
-        SETUP["tests/setup/\nAPI Auth Setup"]
+        API["tests/api/<br/>CRUD, Contracts, 401/422"]
+        E2E["tests/ui/<br/>Hybrid E2E Journeys"]
+        A11Y["tests/resilience-and-a11y/<br/>500/Latency, Axe WCAG, Visual"]
+        SETUP["tests/setup/<br/>API Auth Setup"]
     end
 
     subgraph Fixtures["Custom Fixture Layer (src/fixtures/)"]
-        F_API["api.fixture.ts\nAPIRequestContext (API_URL)"]
-        F_AUTH["auth.fixture.ts\nFresh User + JWT storageState"]
-        F_PAGES["pages.fixture.ts\nPage Objects + seedCart()"]
+        F_API["api.fixture.ts<br/>APIRequestContext (API_URL)"]
+        F_AUTH["auth.fixture.ts<br/>Fresh User + JWT storageState"]
+        F_PAGES["pages.fixture.ts<br/>Page Objects + seedCart()"]
         F_API --> F_AUTH --> F_PAGES
     end
 
     subgraph Core["Domain & Utility Layers (src/)"]
-        PAGES["src/pages/\nBasePage, NavbarComponent,\nCatalog, Product, Cart, Checkout"]
-        CLIENT["src/api/\nBaseApiClient + Users,\nProducts, Carts Services"]
-        SCHEMAS["src/schemas/\nZod Runtime Schemas\n+ Inferred TS Types"]
-        UTILS["src/utils/\nZod Env Config &\nSeeded Faker Data Factory"]
+        PAGES["src/pages/<br/>BasePage, NavbarComponent,<br/>Catalog, Product, Cart, Checkout"]
+        CLIENT["src/api/<br/>BaseApiClient + Users,<br/>Products, Carts Services"]
+        SCHEMAS["src/schemas/<br/>Zod Runtime Schemas<br/>+ Inferred TS Types"]
+        UTILS["src/utils/<br/>Zod Env Config &<br/>Seeded Faker Data Factory"]
     end
 
     subgraph SUT["System Under Test"]
-        UI_APP["Toolshop Angular UI\nhttps://practicesoftwaretesting.com"]
-        API_APP["Toolshop REST API v5.0\nhttps://api.practicesoftwaretesting.com"]
+        UI_APP["Toolshop Angular UI<br/>https://practicesoftwaretesting.com"]
+        API_APP["Toolshop REST API v5.0<br/>https://api.practicesoftwaretesting.com"]
     end
 
     API --> CLIENT
@@ -63,15 +63,15 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    TRIGGER["Push / Pull Request\n(main, master)"] --> S1["Shard 1/2\nTypecheck, Lint, Format\n+ Playwright Tests"]
-    TRIGGER --> S2["Shard 2/2\nPlaywright Tests"]
+    TRIGGER["Push / Pull Request<br/>(main, master)"] --> S1["Shard 1/2<br/>Typecheck, Lint, Format<br/>+ Playwright Tests"]
+    TRIGGER --> S2["Shard 2/2<br/>Playwright Tests"]
     S1 --> B1["blob-report-1"]
     S2 --> B2["blob-report-2"]
-    S1 -.->|on failure| T1["Traces, Videos,\nScreenshots"]
-    S2 -.->|on failure| T2["Traces, Videos,\nScreenshots"]
-    B1 --> MERGE["merge-reports Job\nnpx playwright merge-reports"]
+    S1 -.->|on failure| T1["Traces, Videos,<br/>Screenshots"]
+    S2 -.->|on failure| T2["Traces, Videos,<br/>Screenshots"]
+    B1 --> MERGE["merge-reports Job<br/>npx playwright merge-reports"]
     B2 --> MERGE
-    MERGE --> HTML["Unified Playwright\nHTML Report Artifact"]
+    MERGE --> HTML["Unified Playwright<br/>HTML Report Artifact"]
 ```
 
 ## Test Pyramid Breakdown
